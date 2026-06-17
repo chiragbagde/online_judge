@@ -8,7 +8,7 @@ A robust and scalable backend service for an online coding platform that support
 - **User Authentication**: JWT-based authentication system
 - **Problem Management**: CRUD operations for coding problems
 - **Competitions**: Support for coding competitions with leaderboards
-- **Submission System**: Track and evaluate code submissions
+- **Submission System**: Track and evaluate code submissions, with per-user/per-problem history and aggregate stats (acceptance rate, solved count, by-language/by-verdict breakdowns)
 - **Rate Limiting**: Built-in protection against abuse
 - **Queue System**: Job queue for handling code execution requests
 - **File Storage**: Integration with S3-compatible storage for problem assets
@@ -109,7 +109,7 @@ A robust and scalable backend service for an online coding platform that support
 
 ### Code Execution
 - `POST /api/code/run` - Execute code
-- `POST /api/code/submit` - Submit code for evaluation
+- `POST /api/code/submit` - Submit code for evaluation (verdict + the submitted solution are persisted)
 
 ### Problems
 - `GET /api/problems` - List all problems
@@ -119,9 +119,9 @@ A robust and scalable backend service for an online coding platform that support
 - `DELETE /api/problems/:id` - Delete a problem
 
 ### Submissions
-- `GET /api/submissions` - List all submissions
-- `GET /api/submissions/:id` - Get submission details
-- `GET /api/users/:userId/submissions` - Get user's submissions
+- `GET /api/code/submissions/user/:u_id` - User's submission history, newest first (filters: `?verdict=&p_id=&page=&limit=`)
+- `GET /api/code/submissions/problem/:p_id` - Submission history for a problem (filters: `?verdict=&u_id=&page=&limit=`)
+- `GET /api/code/submissions/stats/:u_id` - Aggregate stats: totals, acceptance rate, solved problems, breakdowns by verdict and language
 
 ### Competitions
 - `GET /api/competitions` - List all competitions
